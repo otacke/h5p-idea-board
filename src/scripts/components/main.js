@@ -4,7 +4,10 @@ import Toolbar from '@components/toolbar/toolbar.js';
 import Util from '@services/util.js';
 import H5PUtil from '@services/utils-h5p.js';
 import {
-  getH5PClipboard, getNoPasteReason, shapeParamsForClipboard, shapeParamsFromClipboard,
+  getH5PClipboard,
+  getNoPasteReason,
+  shapeParamsForClipboard,
+  shapeParamsFromClipboard,
 } from '@services/h5p-clipboard.js';
 import './main.scss';
 
