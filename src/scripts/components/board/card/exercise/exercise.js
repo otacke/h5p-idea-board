@@ -330,7 +330,7 @@ export default class Exercise {
       return Util.htmlToPlain(this.instance.getSummary());
     }
     else if (machineName === 'H5P.EditableMedium') {
-      return Util.purifyHTML(this.instance.getSummary());
+      return Util.toPlainText(this.instance.getSummary());
     }
 
     return machineName;

@@ -39,7 +39,7 @@ export default class Toolbar {
     // Headline
     const headline = document.createElement('div');
     headline.classList.add('toolbar-headline');
-    headline.innerText = Util.purifyHTML(this.params.headline);
+    headline.innerText = Util.toPlainText(this.params.headline);
     this.dom.append(headline);
 
     if (this.params.headline) {
