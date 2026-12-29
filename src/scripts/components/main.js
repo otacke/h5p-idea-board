@@ -9,6 +9,7 @@ import {
   shapeParamsForClipboard,
   shapeParamsFromClipboard,
 } from '@services/h5p-clipboard.js';
+import { sanitizePastedCard } from '@services/sanitize.js';
 import './main.scss';
 
 /** @constant {number} FULL_SCREEN_DELAY_SMALL_MS Time some browsers need to go to full screen. */
@@ -559,10 +560,12 @@ export default class Main {
       taintedMachineName = `${taintedMachineName}/${versionedSubContentMachineName}`;
     }
 
-    this.addElementToBoard(
-      taintedMachineName,
-      { ...shapedParams.specific, contentType: shapedParams.generic },
-    );
+    const card = sanitizePastedCard({ ...shapedParams.specific, contentType: shapedParams.generic });
+    if (!card) {
+      return;
+    }
+
+    this.addElementToBoard(taintedMachineName, card);
   }
 
   /**

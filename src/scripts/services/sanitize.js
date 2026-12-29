@@ -217,3 +217,13 @@ export const sanitizeCards = (cards) => {
       telemetry: card.telemetry ?? {},
     }));
 };
+
+/**
+ * Sanitize pasted card. Copied cards hold their settings on the top level instead of in cardSettings.
+ * @param {object} card Card from the clipboard, not trustworthy.
+ * @returns {object|undefined} Sanitized card, undefined if its content type cannot be used for cards.
+ */
+export const sanitizePastedCard = (card) => {
+  const sanitizedCard = sanitizePreviousState(card, { ...CARD_SCHEMA, ...CARD_SCHEMA.cardSettings });
+  return sanitizedCard?.contentType ? sanitizedCard : undefined;
+};
