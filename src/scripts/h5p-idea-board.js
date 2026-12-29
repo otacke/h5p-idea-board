@@ -1,6 +1,7 @@
 import Util from '@services/util.js';
 import H5PUtil from './services/utils-h5p.js';
 import Dictionary from '@services/dictionary.js';
+import { sanitizeCards, sanitizePreviousState } from '@services/sanitize.js';
 import ConfirmationDialog from '@components/confirmation-dialog/confirmation-dialog.js';
 import Screenreader from '@services/screenreader.js';
 import Main from '@components/main.js';
@@ -26,6 +27,9 @@ const BASE_FONT_SIZE_PX = 16;
 /** @constant {string[]} TELEMETRY_PROPERTIES Properties that must be present in telemetry. */
 const TELEMETRY_PROPERTIES = ['x', 'y', 'width', 'height'];
 
+/** @constant {object} PREVIOUS_STATE_SCHEMA Schema for sanitizing the previous state. */
+const PREVIOUS_STATE_SCHEMA = { main: { wasAnswerGiven: 'boolean', elements: sanitizeCards } };
+
 export default class IdeaBoard extends H5P.EventDispatcher {
   /**
    * @class
@@ -43,7 +47,7 @@ export default class IdeaBoard extends H5P.EventDispatcher {
 
     this.contentId = contentId;
     this.extras = extras ?? {};
-    this.previousState = extras?.previousState ?? {};
+    this.previousState = sanitizePreviousState(extras?.previousState, PREVIOUS_STATE_SCHEMA) ?? {};
 
     const defaultLanguage = extras?.metadata?.defaultLanguage || DEFAULT_LANGUAGE_TAG;
     this.languageTag = Util.formatLanguageCode(defaultLanguage);

@@ -3,9 +3,16 @@ import Util from '@services/util.js';
 
 import './option-field-text-html.scss';
 
+/** @constant {string[]} REMOVED_CKE_PLUGINS Plugins for content that would be removed by sanitizing. */
+const REMOVED_CKE_PLUGINS = [
+  'MathType', 'BlockQuote', 'CodeBlock', 'MediaEmbed', 'AutoMediaEmbed',
+  'Image', 'ImageCaption', 'ImageStyle', 'ImageToolbar', 'ImageUpload',
+  'Table', 'TableCaption', 'TableCellProperties', 'TableColumnResize', 'TableProperties', 'TableToolbar',
+];
+
 /** @constant {object} DEFAULT_CKE_CONFIG Config mirroring default html widget in semantics.json */
 const DEFAULT_CKE_CONFIG = {
-  removePlugins: ['MathType'],
+  removePlugins: REMOVED_CKE_PLUGINS,
   updateSourceElementOnDestroy: true,
   startupFocus: false,
   toolbar: [

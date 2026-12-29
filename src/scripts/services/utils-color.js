@@ -26,6 +26,18 @@ export const roundColorString = (colorString) => {
 };
 
 /**
+ * Sanitize color string.
+ * @param {string} color Color string, not trustworthy.
+ * @returns {string|undefined} Color string, undefined if it is not in rgb or rgba format.
+ */
+export const sanitizeColor = (color) => {
+  const isValid = typeof color === 'string' &&
+    /^rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+(\s*,\s*[\d.]+)?\s*\)$/i.test(color);
+
+  return isValid ? color : undefined;
+};
+
+/**
  * Get a color that has a contrast ratio of at least 4.5:1 with the given base color.
  * @param {string} baseColor Base color in any CSS color format.
  * @param {number} [maxAttempts] Maximum number of attempts to find a contrasting color.
